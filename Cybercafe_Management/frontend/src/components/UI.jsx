@@ -1,15 +1,40 @@
+import { useEffect } from 'react';
+
 export function Modal({ open, onClose, title, children, wide }) {
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className={`relative card w-full ${wide ? 'max-w-2xl' : 'max-w-md'} max-h-[90vh] overflow-y-auto`}>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold">{title}</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+    <div className="modal-backdrop" onClick={onClose}>
+      <div
+        className={`modal-card ${wide ? 'modal-card-wide' : ''}`}
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <div className="modal-header">
+          <h2 id="modal-title" className="modal-title">{title}</h2>
+          <button type="button" onClick={onClose} className="icon-btn" aria-label="Close dialog">
+            ×
+          </button>
         </div>
-        {children}
+        <div>{children}</div>
       </div>
     </div>
   );
@@ -17,47 +42,49 @@ export function Modal({ open, onClose, title, children, wide }) {
 
 export function StatusBadge({ status }) {
   const colors = {
-    available: 'bg-green-500/20 text-green-400',
-    in_use: 'bg-cyber-blue/20 text-cyber-blue',
-    maintenance: 'bg-cyber-warning/20 text-cyber-warning',
-    offline: 'bg-slate-500/20 text-slate-400',
-    active: 'bg-cyber-accent/20 text-cyber-accent',
-    completed: 'bg-green-500/20 text-green-400',
-    cancelled: 'bg-slate-500/20 text-slate-400',
-    suspended: 'bg-cyber-danger/20 text-cyber-danger',
-    pending: 'bg-cyber-warning/20 text-cyber-warning',
-    confirmed: 'bg-cyber-blue/20 text-cyber-blue',
-    open: 'bg-cyber-danger/20 text-cyber-danger',
-    investigating: 'bg-cyber-warning/20 text-cyber-warning',
-    resolved: 'bg-green-500/20 text-green-400',
-    closed: 'bg-slate-500/20 text-slate-400',
-    clean: 'bg-green-500/20 text-green-400',
-    warning: 'bg-cyber-warning/20 text-cyber-warning',
-    infected: 'bg-cyber-danger/20 text-cyber-danger',
-    low: 'bg-slate-500/20 text-slate-400',
-    medium: 'bg-cyber-warning/20 text-cyber-warning',
-    high: 'bg-orange-500/20 text-orange-400',
-    critical: 'bg-cyber-danger/20 text-cyber-danger',
-    standard: 'bg-slate-500/20 text-slate-400',
-    premium: 'bg-purple-500/20 text-purple-400',
-    student: 'bg-cyber-blue/20 text-cyber-blue',
+    available: 'badge-available',
+    in_use: 'badge-in_use',
+    maintenance: 'badge-maintenance',
+    offline: 'badge-offline',
+    active: 'badge-active',
+    completed: 'badge-completed',
+    cancelled: 'badge-neutral',
+    suspended: 'badge-suspended',
+    pending: 'badge-pending',
+    confirmed: 'badge-confirmed',
+    open: 'badge-open',
+    investigating: 'badge-warning',
+    resolved: 'badge-resolved',
+    closed: 'badge-neutral',
+    clean: 'badge-clean',
+    warning: 'badge-warning',
+    infected: 'badge-infected',
+    low: 'badge-low',
+    medium: 'badge-medium',
+    high: 'badge-high',
+    critical: 'badge-critical',
+    standard: 'badge-standard',
+    premium: 'badge-premium',
+    student: 'badge-student',
   };
-  const label = (status || '').replace(/_/g, ' ');
-  return <span className={`badge ${colors[status] || 'bg-slate-500/20 text-slate-400'}`}>{label}</span>;
+  const label = (status || '').toString().replace(/_/g, ' ');
+  const badgeClass = colors[status] || 'badge-neutral';
+
+  return <span className={`badge ${badgeClass}`}>{label}</span>;
 }
 
-export function StatCard({ icon: Icon, label, value, sub, color = 'text-cyber-accent' }) {
+export function StatCard({ icon: Icon, label, value, sub, color = 'text-indigo-500' }) {
   return (
-    <div className="card">
-      <div className="flex items-start justify-between">
+    <div className="stat-card">
+      <div className="stat-card-header">
         <div>
-          <p className="text-sm text-slate-400 mb-1">{label}</p>
-          <p className="text-2xl font-bold">{value}</p>
-          {sub && <p className="text-xs text-slate-500 mt-1">{sub}</p>}
+          <p className="stat-label">{label}</p>
+          <p className="stat-value">{value}</p>
+          {sub && <p className="stat-subtext">{sub}</p>}
         </div>
         {Icon && (
-          <div className={`p-2 rounded-lg bg-cyber-surface ${color}`}>
-            <Icon size={22} />
+          <div className={`stat-icon ${color}`}>
+            <Icon size={18} />
           </div>
         )}
       </div>
@@ -67,10 +94,10 @@ export function StatCard({ icon: Icon, label, value, sub, color = 'text-cyber-ac
 
 export function PageHeader({ title, subtitle, action }) {
   return (
-    <div className="flex items-center justify-between mb-6">
+    <div className="page-header">
       <div>
-        <h1 className="text-2xl font-bold">{title}</h1>
-        {subtitle && <p className="text-slate-400 text-sm mt-1">{subtitle}</p>}
+        <h1 className="page-title">{title}</h1>
+        {subtitle && <p className="page-subtitle">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -79,16 +106,16 @@ export function PageHeader({ title, subtitle, action }) {
 
 export function Field({ label, children }) {
   return (
-    <div className="mb-4">
-      <label className="block text-sm text-slate-400 mb-1">{label}</label>
-      {children}
+    <div className="field">
+      <label>{label}</label>
+      <div>{children}</div>
     </div>
   );
 }
 
 export function EmptyState({ message }) {
   return (
-    <div className="text-center py-12 text-slate-500">
+    <div className="empty-state">
       <p>{message}</p>
     </div>
   );
