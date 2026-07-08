@@ -101,7 +101,7 @@ export default function Layout() {
             <button type="button" className="icon-btn lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation">
               <Menu size={18} />
             </button>
-            <div className="topbar-title">
+            <div className="topbar-title" style="margin-left: 20px">
               <span className="eyebrow">Premium control center</span>
               <h2 className="page-title text-xl">Cybercafe management</h2>
             </div>
