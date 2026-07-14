@@ -42,7 +42,7 @@ A full-stack **Cyber Security Cafe Management System** for running a secure inte
 ### Installation
 
 ```bash
-cd cyber-cafe-manager
+cd Nexcafe
 npm install
 npm run install:all
 ```
