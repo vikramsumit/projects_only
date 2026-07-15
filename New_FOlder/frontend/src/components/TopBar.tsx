@@ -27,9 +27,6 @@ export function TopBar({ theme, onToggleTheme }: TopBarProps) {
           <button className="icon-button" type="button" onClick={onToggleTheme} aria-label="Toggle light and dark theme">
             {theme === 'dark' ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
           </button>
-          {/* <span className="rounded-md border border-border bg-panel2 px-3 py-2 text-xs font-semibold text-text">
-            Rep: Alex Chen
-          </span> */}
         </div>
       </div>
     </header>
