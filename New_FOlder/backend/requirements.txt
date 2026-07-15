@@ -1,0 +1,15 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+SQLAlchemy==2.0.36
+alembic==1.14.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+asyncmy==0.2.10
+asyncpg==0.30.0
+aiosqlite==0.21.0
+greenlet==3.1.1
+langgraph==0.2.60
+langchain-core==0.3.28
+groq==0.13.1
+rapidfuzz==3.11.0
