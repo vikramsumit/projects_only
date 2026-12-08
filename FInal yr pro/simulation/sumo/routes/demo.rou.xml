@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Deterministic demand for the bundled fallback network (seed is set by SUMO). -->
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.45" length="5" maxSpeed="13.89" guiShape="passenger"/>
+    <route id="west_east" edges="A0B0 B0C0"/>
+    <route id="east_west" edges="C0B0 B0A0"/>
+    <route id="south_north" edges="A0A1 A1A2"/>
+    <route id="north_south" edges="A2A1 A1A0"/>
+    <route id="top_right" edges="A2B2 B2C2"/>
+    <route id="bottom_left" edges="C2B2 B2A2"/>
+    <route id="cross_a" edges="C0C1 C1B1 B1A1"/>
+    <route id="cross_b" edges="A0A1 A1B1 B1C1"/>
+    <flow id="f_we" type="car" route="west_east" begin="0" end="3600" period="10"/>
+    <flow id="f_ew" type="car" route="east_west" begin="0" end="3600" period="10"/>
+    <flow id="f_sn" type="car" route="south_north" begin="0" end="3600" period="12"/>
+    <flow id="f_ns" type="car" route="north_south" begin="0" end="3600" period="12"/>
+    <flow id="f_tr" type="car" route="top_right" begin="0" end="3600" period="18"/>
+    <flow id="f_bl" type="car" route="bottom_left" begin="0" end="3600" period="18"/>
+    <flow id="f_ca" type="car" route="cross_a" begin="0" end="3600" period="16"/>
+    <flow id="f_cb" type="car" route="cross_b" begin="0" end="3600" period="16"/>
+</routes>
